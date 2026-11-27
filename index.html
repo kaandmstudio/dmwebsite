@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Mansion — Independent Horror Studio</title>
+<meta name="description" content="Digital Mansion is an independent studio making short, story-driven horror games.">
+<meta property="og:title" content="Digital Mansion">
+<meta property="og:description" content="Independent horror games. Home of Incident 1014: Nothing Happened.">
+<meta property="og:image" content="https://digitalmansion.studio/img/dm-icon.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050505;--ink:#ece9e2;--dim:rgba(236,233,226,.55);--faint:rgba(236,233,226,.28);--line:rgba(236,233,226,.12);--blood:#550000;--blood2:#7a0a0a;--door:#223e2e;
+    --serif:"Gelasio",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--blood);color:#fff}
+  .mono{font-family:var(--mono);letter-spacing:.32em;text-transform:uppercase;font-size:11px}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .4s,padding .4s}
+  nav.solid{background:rgba(5,5,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 5vw;border-bottom:1px solid var(--line)}
+  nav .brand{display:flex;align-items:center;gap:12px}nav .brand img{width:34px;height:34px;border-radius:2px}
+  nav .brand span{font-family:var(--serif);font-weight:700;letter-spacing:.12em;font-size:14px;opacity:0;transition:opacity .4s}nav.solid .brand span{opacity:1}
+  nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;align-items:center}
+  nav ul a{color:var(--dim);transition:color .3s}nav ul a:hover{color:var(--ink)}
+  .lang{display:flex;gap:2px;border:1px solid var(--line);padding:2px}
+  .lang button{all:unset;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.2em;padding:4px 8px;color:var(--faint)}
+  .lang button.on{background:var(--ink);color:var(--bg)}
+
+  /* hero */
+  .hero{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  #fog{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  .hero .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.85) 85%)}
+  #mark{position:relative;width:min(500px,68vw)}
+  #mark canvas{width:100%;height:auto;display:block}
+  .hero .tag{position:relative;margin-top:36px;color:var(--dim);text-align:center}
+  .hero .cue{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .hero .cue i{display:block;width:1px;height:46px;background:linear-gradient(var(--faint),transparent);animation:cue 2.4s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  section{padding:16vh 8vw;position:relative}
+  .label{color:var(--blood2);margin-bottom:26px;display:flex;align-items:center;gap:14px}.label:before{content:"";width:28px;height:1px;background:var(--blood2)}
+
+  /* featured game */
+  .feature{display:grid;grid-template-columns:1.15fr 1fr;gap:6vw;align-items:center}
+  .key{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0d0c;border:1px solid var(--line)}
+  .key .tiles{position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.6) 80%),
+      repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 1px,transparent 1px 22px),
+      linear-gradient(#cfccc3,#9a978e);filter:brightness(.55) contrast(1.1)}
+  .key .floor{position:absolute;left:0;right:0;bottom:0;height:26%;background:linear-gradient(#3a3834,#141312)}
+  .key .door{position:absolute;left:50%;bottom:26%;width:15%;height:44%;transform:translateX(-50%);background:linear-gradient(90deg,#1a3023,var(--door) 40%,#1c3326);box-shadow:0 0 0 5px #1c2a21,0 30px 60px rgba(0,0,0,.6)}
+  .key .door b{position:absolute;top:18%;left:0;right:0;text-align:center;font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;color:rgba(222,219,208,.55);font-size:clamp(14px,2.4vw,30px)}
+  .key .door:after{content:"";position:absolute;right:12%;top:52%;width:12%;height:2%;background:#8d8b86}
+  .key .stencil{position:absolute;left:50%;bottom:73%;transform:translateX(-50%);font-family:"Arial Narrow",Arial,sans-serif;font-weight:700;letter-spacing:.06em;color:rgba(30,28,25,.55);font-size:clamp(12px,2vw,22px)}
+  .key .lamp{position:absolute;top:6%;left:50%;width:30%;height:3%;transform:translateX(-50%);background:#e9f1ec;box-shadow:0 0 30px 10px rgba(220,235,226,.35),0 0 120px 40px rgba(220,235,226,.12);animation:flick 7s infinite}
+  .key .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(220,235,226,.22),transparent 60%);animation:flick 7s infinite;mix-blend-mode:screen}
+  @keyframes flick{0%,62%,66%,70%,100%{opacity:1}63%,65%{opacity:.15}68%{opacity:.4}}
+  .key .grain{position:absolute;inset:0;opacity:.1;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+  .key .note{position:absolute;right:12px;bottom:10px;color:var(--faint);font-size:9px}
+  .feature h2{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.4vw,62px);letter-spacing:.06em;line-height:1.05;margin:0}
+  .feature .sub{font-family:var(--serif);font-style:italic;color:var(--dim);font-size:clamp(17px,1.5vw,21px);margin:10px 0 30px}
+  .hook{font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.6;border-left:2px solid var(--blood);padding-left:20px;margin:0 0 26px}
+  .feature p{color:var(--dim);margin:0 0 20px;max-width:520px}
+  .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;margin:30px 0 38px;color:var(--faint)}.meta dd{margin:0;color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.14em}
+  .btns{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;padding:16px 26px;border:1px solid var(--ink);transition:all .3s}
+  .btn.primary{background:var(--ink);color:var(--bg)}.btn.primary:hover{background:var(--blood);border-color:var(--blood);color:#fff}
+  .btn.ghost{color:var(--dim);border-color:var(--line)}.btn.ghost:hover{color:var(--ink);border-color:var(--ink)}
+  .btn.off{pointer-events:none;opacity:.4}
+
+  /* in development */
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:10px}
+  .card{position:relative;aspect-ratio:16/9;border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end;padding:28px;background:#090909}
+  .card:before{content:"";position:absolute;inset:0;background:var(--bgimg);background-size:cover;background-position:center;filter:grayscale(1) brightness(.4) blur(1px);transition:transform 1.2s,filter 1.2s}
+  .card:hover:before{transform:scale(1.04);filter:grayscale(.6) brightness(.5) blur(0)}
+  .card .in{position:relative}
+  .card h3{font-family:var(--serif);font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:.08em;margin:6px 0 4px}
+  .card h3 .red{background:rgba(236,233,226,.16);color:transparent;user-select:none;padding:0 .1em;animation:redact 6s infinite}
+  @keyframes redact{0%,90%,100%{opacity:1}92%{opacity:.4}94%{opacity:1}95%{opacity:.6}}
+  .card p{margin:0;color:var(--dim);font-size:14px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1.3fr;gap:7vw;align-items:start}
+  .about h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.25;margin:0}
+  .about h2 em{color:var(--blood2);font-style:italic}
+  .about p{color:var(--dim);margin:0 0 20px;font-size:17px}
+
+  /* contact */
+  .contact{text-align:center;border-top:1px solid var(--line)}
+  .contact a.mail{font-family:var(--serif);font-size:clamp(24px,3.2vw,46px);border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
+  .contact a.mail:hover{color:#fff;border-color:var(--blood2)}
+  .social{display:flex;justify-content:center;gap:30px;margin-top:46px}.social a{color:var(--faint);transition:color .3s}.social a:hover{color:var(--ink)}
+  footer{padding:60px 8vw 40px;display:flex;flex-direction:column;align-items:center;gap:22px;color:var(--faint)}
+  footer img{width:min(260px,60vw);opacity:.9}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 1.1s ease,transform 1.1s ease}.reveal.in{opacity:1;transform:none}
+  @media (max-width:860px){nav ul li.hide{display:none}nav ul{gap:18px}.feature,.about{grid-template-columns:1fr}.cards{grid-template-columns:1fr}section{padding:12vh 7vw}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="#top"><img src="img/dm-icon.png" alt="DM"><span>DIGITAL MANSION</span></a>
+  <ul>
+    <li class="hide"><a class="mono" href="#games" data-i18n="nav.games">Games</a></li>
+    <li class="hide"><a class="mono" href="#about" data-i18n="nav.about">About</a></li>
+    <li class="hide"><a class="mono" href="#contact" data-i18n="nav.contact">Contact</a></li>
+    <li><div class="lang"><button data-l="en" class="on">EN</button><button data-l="tr">TR</button></div></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="fog"></canvas><div class="vig"></div>
+  <div id="mark"><canvas id="markc"></canvas></div>
+  <div class="tag mono" data-i18n="hero.tag">Independent horror studio</div>
+  <a class="cue mono" href="#games"><span data-i18n="hero.cue">Enter</span><i></i></a>
+</header>
+
+<section id="games">
+  <div class="label mono reveal" data-i18n="games.label">Now in development</div>
+  <div class="feature">
+    <div class="key reveal">
+      <div class="tiles"></div><div class="floor"></div><div class="glow"></div><div class="lamp"></div>
+      <div class="stencil">1014</div><div class="door"><b>2</b></div><div class="grain"></div>
+      <div class="note mono" data-i18n="games.keynote">Key art placeholder</div>
+    </div>
+    <div class="reveal">
+      <h2>INCIDENT 1014</h2>
+      <div class="sub">Nothing Happened.</div>
+      <p class="hook" data-i18n="i1014.hook">Dead for over a century, he is still running the experiment. You are his next subject — and his grandson.</p>
+      <p data-i18n="i1014.p1">In 1912, Dr. Lucas M. Green studied the nightmares of forty-seven students. Eleven of them kept seeing an apple. That same year, he was found dead in his bed.</p>
+      <p data-i18n="i1014.p2">A voice on the radio guides you through fifteen white-tiled rooms. Each room has one rule. Break it, and something remembers.</p>
+      <dl class="meta mono">
+        <dt data-i18n="meta.genre">Genre</dt><dd data-i18n="meta.genreV">Psychological horror</dd>
+        <dt data-i18n="meta.platform">Platform</dt><dd data-i18n="meta.platformV">Browser · PC · Mobile</dd>
+        <dt data-i18n="meta.length">Length</dt><dd data-i18n="meta.lengthV">~40 minutes</dd>
+        <dt data-i18n="meta.status">Status</dt><dd data-i18n="meta.statusV">In development</dd>
+      </dl>
+      <div class="btns">
+        <a class="btn primary off" href="incident1014/" data-i18n="btn.play">Play in browser — soon</a>
+        <a class="btn ghost off" href="#" data-i18n="btn.itch">itch.io — soon</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="label mono reveal" style="margin-top:16vh" data-i18n="games.next">Also in the mansion</div>
+  <div class="cards">
+    <div class="card reveal" style="--bgimg:radial-gradient(ellipse at 30% 30%,#2a1d14,#050505 70%)"><div class="in">
+      <div class="mono" style="color:var(--blood2)" data-i18n="card.dev">In development</div>
+      <h3>KITABE</h3><p data-i18n="card.a">A classic puzzle horror in Turkish tradition and Anatolian culture.</p></div></div>
+    <div class="card reveal" style="--bgimg:radial-gradient(ellipse at 70% 40%,#16161e,#050505 70%)"><div class="in">
+      <div class="mono" style="color:var(--blood2)" data-i18n="card.plan">Planned</div>
+      <h3>VESPERTINE</h3><p data-i18n="card.b">The Story of Lucas Saint</p></div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <div class="reveal"><div class="label mono" data-i18n="about.label">The studio</div>
+      <h2 data-i18n-html="about.h">Small rooms.<br>Strange rules.<br><em>Stories first.</em></h2></div>
+    <div class="reveal">
+      <p data-i18n="about.p1">Digital Mansion is an independent studio making short, story-driven horror games.</p>
+      <p data-i18n="about.p2">Every game starts as a story, not a mechanic. The fear comes from what is almost normal: an empty white room, a voice you have started to trust, a door that was not there a moment ago.</p>
+      <p data-i18n="about.p3">Our games are made to be played in one sitting, with headphones, in the dark.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="label mono reveal" style="justify-content:center" data-i18n="contact.label">Get in touch</div>
+  <a class="mail reveal" href="mailto:kaan@digitalmansion.studio">kaan@digitalmansion.studio</a>
+  <div class="social mono reveal">
+    <a href="https://www.youtube.com/@digitalmansionstudio" target="_blank" rel="noopener" aria-label="YouTube">YouTube</a><a href="https://discord.gg/5E6tcHjVE" target="_blank" rel="noopener" aria-label="Discord">Discord</a><a href="#" aria-label="itch.io">itch.io</a>
+  </div>
+</section>
+
+<footer>
+  <img src="img/wordmark-crimson.png" alt="Digital Mansion">
+  <div class="mono" style="font-size:10px">© 2026 Digital Mansion</div>
+</footer>
+
+<script>
+/* ---------- dil ---------- */
+const T={tr:{"nav.games":"Oyunlar","nav.about":"Hakkında","nav.contact":"İletişim","hero.tag":"Bağımsız korku stüdyosu","hero.cue":"Gir",
+  "games.label":"Geliştirme aşamasında","games.keynote":"Geçici görsel","i1014.hook":"Bir asırdan uzun süredir ölü, ama deney hâlâ devam ediyor. Sen onun bir sonraki deneğisin — ve torunu.",
+  "i1014.p1":"1912'de Dr. Lucas M. Green kırk yedi öğrencinin kabuslarını inceledi. On biri sürekli bir elma görüyordu. Aynı yıl yatağında ölü bulundu.",
+  "i1014.p2":"Telsizdeki bir ses seni beyaz fayanslı on beş odadan geçiriyor. Her odanın tek bir kuralı var. Bozarsan, bir şey hatırlar.",
+  "meta.genre":"Tür","meta.genreV":"Psikolojik korku","meta.platform":"Platform","meta.platformV":"Tarayıcı · PC · Mobil","meta.length":"Süre","meta.lengthV":"~40 dakika","meta.status":"Durum","meta.statusV":"Geliştiriliyor",
+  "btn.play":"Tarayıcıda oyna — yakında","btn.itch":"itch.io — yakında","games.next":"Konakta başka neler var","card.dev":"Geliştiriliyor","card.plan":"Planlanıyor",
+  "card.a":"Türk geleneği ve Anadolu kültüründen beslenen klasik bir bulmaca korku oyunu.","card.b":"Lucas Saint'in Hikâyesi",
+  "about.label":"Stüdyo","about.h":"Küçük odalar.<br>Tuhaf kurallar.<br><em>Önce hikâye.</em>",
+  "about.p1":"Digital Mansion, kısa ve hikâye odaklı korku oyunları yapan bağımsız bir stüdyo.",
+  "about.p2":"Her oyun bir mekanikle değil, bir hikâyeyle başlar. Korku neredeyse normal olandan gelir: boş, beyaz bir oda; güvenmeye başladığın bir ses; bir an önce orada olmayan bir kapı.",
+  "about.p3":"Oyunlarımız tek oturuşta, kulaklıkla ve karanlıkta oynanmak için yapılıyor.","contact.label":"İletişim"}};
+const EN={};document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]=e.textContent);document.querySelectorAll('[data-i18n-html]').forEach(e=>EN[e.dataset.i18nHtml]=e.innerHTML);
+function setLang(l){document.documentElement.lang=l;const D=l==='tr'?T.tr:EN;
+  document.querySelectorAll('[data-i18n]').forEach(e=>{if(D[e.dataset.i18n])e.textContent=D[e.dataset.i18n];});
+  document.querySelectorAll('[data-i18n-html]').forEach(e=>{if(D[e.dataset.i18nHtml])e.innerHTML=D[e.dataset.i18nHtml];});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('dm_lang',l);}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+try{const s=localStorage.getItem('dm_lang');if(s==='tr')setLang('tr');}catch(e){}
+
+/* ---------- nav + görünme ---------- */
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+/* ---------- sis ---------- */
+(()=>{const c=document.getElementById('fog'),x=c.getContext('2d');let w,h,t=0;const P=[];
+  const rs=()=>{w=c.width=innerWidth/3|0;h=c.height=innerHeight/3|0;};rs();addEventListener('resize',rs);
+  for(let i=0;i<26;i++)P.push({x:Math.random(),y:Math.random(),r:.15+Math.random()*.3,v:(Math.random()-.5)*.00012,a:.02+Math.random()*.05});
+  (function f(){t++;x.clearRect(0,0,w,h);for(const p of P){p.x+=p.v;if(p.x<-.3)p.x=1.3;if(p.x>1.3)p.x=-.3;
+      const g=x.createRadialGradient(p.x*w,p.y*h,0,p.x*w,p.y*h,p.r*w);g.addColorStop(0,`rgba(200,195,185,${p.a})`);g.addColorStop(1,'rgba(200,195,185,0)');x.fillStyle=g;x.fillRect(0,0,w,h);}
+    requestAnimationFrame(f);})();})();
+
+/* ---------- logo: oyundaki açılışla aynı glitch ---------- */
+(()=>{const c=document.getElementById('markc'),X=c.getContext('2d'),src=new Image();src.src='img/wordmark-white.png';
+  let img,RED,CY;const tint=col=>{const o=document.createElement('canvas');o.width=src.width;o.height=src.height;const x=o.getContext('2d');x.drawImage(src,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,o.width,o.height);return o;};
+  const MAXA=.85; /* logo parlaklığı: kırık beyaz, hafif kısık */
+  let gT=-9,next=2.2;const t0=performance.now();
+  src.onload=()=>{img=tint('#cfc9bd');RED=tint('#ff2b2b');CY=tint('#25e3ff');loop();};
+  function loop(){const t=(performance.now()-t0)/1000,dpr=Math.min(2,devicePixelRatio||1),cw=c.parentNode.clientWidth,W=cw*dpr|0,H=Math.round(W*img.height/img.width);if(c.width!==W||c.height!==H){c.width=W;c.height=H;c.style.height=(cw*img.height/img.width)+'px';}
+    if(t>next){gT=t;next=t+5+Math.random()*6;}
+    const u=t-gT,k=u<0?0:u<.13?1:u<.17?.25:u<.2?1:u<.28?.55:0,a=Math.min(1,t/1.6)*MAXA;
+    X.clearRect(0,0,W,H);
+    if(k<=0){X.globalAlpha=a;X.drawImage(img,0,0,W,H);}
+    else if(Math.random()>.12*k){const n=7+(Math.random()*7|0),sh=img.height/n;
+      for(let i=0;i<n;i++){const off=Math.random()<.55?(Math.random()-.5)*k*W*.06:0,sy=i*sh,dy=i*H/n;
+        X.globalCompositeOperation='source-over';X.globalAlpha=a;X.drawImage(img,0,sy,img.width,sh,off,dy,W,H/n);
+        X.globalCompositeOperation='lighter';X.globalAlpha=a*.7*k;X.drawImage(RED,0,sy,img.width,sh,off-k*8*dpr,dy,W,H/n);X.drawImage(CY,0,sy,img.width,sh,off+k*8*dpr,dy,W,H/n);}
+      X.globalCompositeOperation='source-over';}
+    X.globalAlpha=1;requestAnimationFrame(loop);}})();
+</script>
+</body>
+</html>
